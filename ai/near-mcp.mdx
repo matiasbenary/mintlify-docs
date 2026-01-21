@@ -1,0 +1,161 @@
+---
+title: "NEAR MCP Server"
+description: "The NEAR MCP Server is an open-source toolkit offers a standardized way for AI applications to integrate with NEAR. It provides  which enable agents to sign on-chain transactions, manage access keys, exchange tokens, interact with contracts, and more!"
+---
+
+<Info>
+  MCP stands for [Model Context Protocol](https://modelcontextprotocol.io), an open-source standard for connecting AI agents with external services
+
+  Not to be confused with the MPC (Multi-Party Computation) service used by [chain signatures](/chain-abstraction/chain-signatures)
+</Info>
+
+***
+
+## Usage Guide[​](#usage-guide "Direct link to Usage Guide")
+
+Since the NEAR MCP Server needs to handle private keys, it is designed to run locally on your machine or on a trusted remote server. Currently there is **no hosted version** of the NEAR MCP server.
+
+***
+
+### Quickstart[​](#quickstart "Direct link to Quickstart")
+
+You can either install the MCP server globally and start it, or run it directly using `npx`.
+
+<Tabs>
+  <Tab title="Local">
+    ```
+    # Install and Runnpm install -g @nearai/near-mcp@latestnear-mcp run# Without Installingnpx @nearai/near-mcp@latest run
+    ```
+  </Tab>
+</Tabs>
+
+<Check>
+  By default the MCP server will run a local input/output server, to start a web server instead add the `--port 4000 --remote` flags
+
+  ```
+  npx @nearai/near-mcp@latest run --port 4000 --remote
+  ```
+</Check>
+
+***
+
+### Local MCP Server[​](#local-mcp-server "Direct link to Local MCP Server")
+
+Once the NEAR MPC starts locally it starts what is called a [`stdio server`](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio). To connect your AI agent to the server you will need to use an MCP client library:
+
+```
+Loading...
+```
+
+[See full example on GitHub](https://github.com/gagdiez/minimal-ai/blob/main/examples/near-mcp.py#L120-L123)
+
+In order to use the NEAR MCP server, you will need to manually parse its tool:
+
+```
+Loading...
+```
+
+[See full example on GitHub](https://github.com/gagdiez/minimal-ai/blob/main/examples/near-mcp.py#L34-L46)
+
+You can then use the tools as part of your prompt:
+
+```
+Loading...
+```
+
+[See full example on GitHub](https://github.com/gagdiez/minimal-ai/blob/main/examples/near-mcp.py#L91-L96)
+
+<Check>
+  By default the MCP server will have no accounts loaded, your agent can either import and account using the `system_import_account` tool, or you can specify which keystore to load by setting the `NEAR_KEYSTORE` environment variable
+
+  ```
+  NEAR_KEYSTORE=/path/to/keystore npx @nearai/near-mcp@latest run
+  ```
+</Check>
+
+***
+
+### Example Prompts[​](#example-prompts "Direct link to Example Prompts")
+
+The Agent using the MCP server will readily have tool to answer prompts like:
+
+* What is the balance of `agency.testnet`?
+* Add the account `example.testnet` using the private key `ed25519:...`
+* Transfer 0.1 NEAR from `agency.testnet` to `example.testnet`
+* Call the `ft_transfer` method on the `usdc.fakes.testnet` contract
+* What are the public methods of `social.near`?
+
+***
+
+## Integrate With AI Clients[​](#integrate-with-ai-clients "Direct link to Integrate With AI Clients")
+
+You can use the NEAR MCP server with any standard MCP client. Here are instructions for some popular clients:
+
+<Tabs>
+  <Tab title="Cursor IDE">
+    Go to **Settings** > **MCP Servers**, and add a new server with the following details:
+  </Tab>
+
+  <Tab title="Claude Code">
+    * **Name**: near-mcp
+    * **Command**: npx
+    * **Arguments**: \["-y", "@nearai/near-mcp\@latest", "run"]
+    * **Environment Variables**: (optional) Add any necessary environment variables, e.g., `NEAR_KEYSTORE`.
+  </Tab>
+
+  <Tab title="Claude Desktop">
+    You can now use the NEAR MCP tools in your prompts.
+  </Tab>
+
+  <Tab title>
+    ##### 1. Install Claude Code[​](#1-install-claude-code "Direct link to 1. Install Claude Code")
+  </Tab>
+
+  <Tab title>
+    ```
+    npm install -g @anthropic-ai/claude-code
+    ```
+  </Tab>
+
+  <Tab title>
+    ##### 2. Add MCP Server to Claude Code[​](#2-add-mcp-server-to-claude-code "Direct link to 2. Add MCP Server to Claude Code")
+  </Tab>
+
+  <Tab title>
+    ```
+    claude mcp add near-mcp npx @nearai/near-mcp@latest run
+    ```
+  </Tab>
+
+  <Tab title>
+    ##### 3. Start Claude Code and Run Tests[​](#3-start-claude-code-and-run-tests "Direct link to 3. Start Claude Code and Run Tests")
+  </Tab>
+
+  <Tab title>
+    ```
+    claude
+    ```
+  </Tab>
+
+  <Tab title>
+    Add to your JSON config:
+  </Tab>
+
+  <Tab title>
+    ```
+    {  "mcpServers": {    "near-mcp": {      "command": "npx",      "args": ["-y", "@nearai/near-mcp@latest", "run"],      "env": {}    }  }}
+    ```
+  </Tab>
+</Tabs>
+
+***
+
+## Remote MCP Server[​](#remote-mcp-server "Direct link to Remote MCP Server")
+
+Read these [instructions](https://github.com/nearai/near-mcp/blob/main/tee.md) to deploy the MCP server remotely on Phala Cloud.
+
+***
+
+## Contributing[​](#contributing "Direct link to Contributing")
+
+Visit NEAR AI's [GitHub repository](https://github.com/nearai/near-mcp) to create issues or submit pull requests.

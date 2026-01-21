@@ -1,0 +1,58 @@
+---
+title: "Using NEAR documentation with your AI Coding Agents"
+description: "NEAR Docs hosts a  file to provide information to help LLMs use the complete NEAR documentation at inference time."
+---
+
+While websites serve both human readers and LLMs, LLMs benefit from concise information gathered in a single, accessible location. This is critical for use cases like development environments, where LLMs need quick access to programming documentation and APIs.
+
+<Info>
+  If you want to learn more about the `llms.txt` standard, check [this website](https://llmstxt.org/).
+</Info>
+
+## Using `llms.txt`[​](#using-llmstxt "Direct link to using-llmstxt")
+
+The `llms.txt` core purpose is to provide context that the AI agent can reference before generating or modifying code.
+
+Using an `llms.txt` file as a reference for AI coding agents is an advanced technique to guide the AI's behavior, improve code quality, and enforce project-specific patterns. It's essentially a way to provide contextual, in-the-flow documentation.
+
+Next, you can find examples of how to integrate `llms.txt` with [Visual Studio Code](#visual-studio-code) and [Cursor](#cursor).
+
+## Visual Studio Code[​](#visual-studio-code "Direct link to Visual Studio Code")
+
+To use [NEAR Docs llms.txt](https://docs.near.org/llms.txt) as reference when working with Copilot Chat, follow these steps.
+
+1. Open the Copilot Chat sidebar on VS Code.
+
+2. Ask your question, and use the `#fetch` keyword to add `https://docs.near.org/llms.txt` as reference. For example:
+
+   ```
+   How can I upgrade a contract state?#fetch https://docs.near.org/llms.txt
+   ```
+
+   ![VS Code](/images/ai/assets/images/llm-vscode1-62743425737b43b022accca2f48e7b59.png)
+
+3. Get your AI-generated answer, along with direct reference links from the NEAR documentation site.
+
+   ![VS Code](/images/ai/assets/images/llm-vscode2-cd0898a2b880eaccb9cd8fee84e04099.png)
+
+## Cursor[​](#cursor "Direct link to Cursor")
+
+When using Cursor, you can add [NEAR Docs llms.txt](https://docs.near.org/llms.txt) as documentation reference following these steps, so it will be available when asking questions to the AI agent.
+
+1. Open Cursor Chat window.
+
+2. Click on `@`, select `Docs`, and `+ Add new doc`. On the text box, enter:
+
+   ```
+   https://docs.near.org/llms.txt
+   ```
+
+   ![VS Code](/images/ai/assets/images/llm-cursor1-5038e7ad4d4bff060163d7e7810e0d1c.png)
+
+3. You can now select `NEAR Protocol` as documentation reference when asking your questions.
+
+   ![VS Code](/images/ai/assets/images/llm-cursor2-3fb0a3c5543768348efc68e5d5b38619.png)
+
+4. Get your AI-generated answer based on NEAR documentation.
+
+   ![VS Code](/images/ai/assets/images/llm-cursor3-b2ddbf8063a56576e4853c677a8f3d3a.png)
