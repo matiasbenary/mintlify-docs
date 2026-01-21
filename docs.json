@@ -7,6 +7,18 @@
     "light": "#55D799",
     "dark": "#0D9373"
   },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
   "favicon": "/favicon.svg",
   "navigation": {
     "groups": [
